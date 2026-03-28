@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://uul5i8yfh8vd"]
+
+[ext_resource type="PackedScene" uid="uid://bu3jnufk2cqqg" path="res://scene/player.tscn" id="1_itxqv"]
+[ext_resource type="PackedScene" uid="uid://dwcd12oqwvxx7" path="res://scene/base_room.tscn" id="1_v0l8b"]
+[ext_resource type="Script" uid="uid://coluynbhw5q6m" path="res://script/main.gd" id="1_wp4xf"]
+[ext_resource type="PackedScene" uid="uid://5thcbyl5osya" path="res://scene/base_hallway.tscn" id="4_4j5ol"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_v0l8b"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_wp4xf"]
+sky_material = SubResource("ProceduralSkyMaterial_v0l8b")
+
+[sub_resource type="Environment" id="Environment_brvut"]
+background_mode = 2
+sky = SubResource("Sky_wp4xf")
+tonemap_mode = 2
+
+[sub_resource type="Animation" id="Animation_brvut"]
+resource_name = "Fade"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.03333336, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_0ha60"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4j5ol"]
+_data = {
+&"Fade": SubResource("Animation_brvut"),
+&"RESET": SubResource("Animation_0ha60")
+}
+
+[node name="Main" type="Node3D" unique_id=37808934]
+script = ExtResource("1_wp4xf")
+base_room_scene = ExtResource("1_v0l8b")
+base_hallway_scene = ExtResource("4_4j5ol")
+
+[node name="Lighting" type="Node3D" parent="." unique_id=1730396645]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Lighting" unique_id=61798592]
+environment = SubResource("Environment_brvut")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lighting" unique_id=657392714]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Environment" type="Node3D" parent="." unique_id=770083072]
+
+[node name="Player" parent="." unique_id=1654998736 instance=ExtResource("1_itxqv")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8.427123, 0.33898622, -13.192514)
+collision_layer = 3
+
+[node name="Fade" type="CanvasLayer" parent="." unique_id=1155328128]
+
+[node name="FadeRect" type="ColorRect" parent="Fade" unique_id=1124127825]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayerFade" type="AnimationPlayer" parent="Fade" unique_id=445477484]
+libraries/ = SubResource("AnimationLibrary_4j5ol")

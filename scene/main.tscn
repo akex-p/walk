@@ -1,0 +1,180 @@
+[gd_scene format=3 uid="uid://uul5i8yfh8vd"]
+
+[ext_resource type="PackedScene" uid="uid://bu3jnufk2cqqg" path="res://scene/player.tscn" id="1_itxqv"]
+[ext_resource type="Texture2D" uid="uid://3tn2tmlt4toi" path="res://import/2d/environment/preller_drive_4k.exr" id="1_v0l8b"]
+[ext_resource type="Texture2D" uid="uid://bu8pdg43s5va4" path="res://import/2d/environment/grass.jpg" id="2_brvut"]
+[ext_resource type="AudioStream" uid="uid://c5yf4bybxcwh1" path="res://import/audio/ambience/generator_loop.wav" id="3_wp4xf"]
+[ext_resource type="PackedScene" uid="uid://7br8jxhx4iki" path="res://import/3d/stylized_nature/CommonTree_2.gltf" id="5_b5f6u"]
+[ext_resource type="PackedScene" uid="uid://b03s3yr8vqvkm" path="res://import/3d/stylized_nature/CommonTree_3.gltf" id="6_tqoya"]
+[ext_resource type="PackedScene" uid="uid://vcpil7jckwwl" path="res://import/3d/stylized_nature/CommonTree_1.gltf" id="7_k65ib"]
+[ext_resource type="PackedScene" uid="uid://bnqo00ilpkr3g" path="res://import/3d/stylized_nature/CommonTree_4.gltf" id="8_wscrc"]
+[ext_resource type="PackedScene" uid="uid://eom1ajsq0rl3" path="res://import/3d/stylized_nature/CommonTree_5.gltf" id="9_mswub"]
+[ext_resource type="Shader" uid="uid://65qpvuwmrakx" path="res://resource/material/jpeg.gdshader" id="10_tqoya"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_wp4xf"]
+panorama = ExtResource("1_v0l8b")
+
+[sub_resource type="Sky" id="Sky_wp4xf"]
+sky_material = SubResource("PanoramaSkyMaterial_wp4xf")
+
+[sub_resource type="Environment" id="Environment_brvut"]
+background_mode = 2
+sky = SubResource("Sky_wp4xf")
+glow_enabled = true
+fog_enabled = true
+fog_light_color = Color(0.15686275, 0.16078432, 0.1254902, 1)
+fog_light_energy = 0.16
+fog_density = 0.394
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0ha60"]
+albedo_color = Color(0.5053437, 0.50534415, 0.50534403, 1)
+albedo_texture = ExtResource("2_brvut")
+uv1_scale = Vector3(2.253, 2.253, 2.253)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tqoya"]
+albedo_color = Color(0.2128453, 0.18352136, 0.17586625, 1)
+albedo_texture = ExtResource("2_brvut")
+uv1_scale = Vector3(2.253, 2.253, 2.253)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k65ib"]
+shader = ExtResource("10_tqoya")
+shader_parameter/washout_intensity = 0.33200001577
+shader_parameter/blur_amount = 0.922000043795
+shader_parameter/blockiness = 250.0000095
+shader_parameter/color_steps = 24.00000076
+shader_parameter/grain_amount = 0.02000000095
+
+[sub_resource type="Animation" id="Animation_brvut"]
+resource_name = "Fade"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.03333336, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_0ha60"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4j5ol"]
+_data = {
+&"Fade": SubResource("Animation_brvut"),
+&"RESET": SubResource("Animation_0ha60")
+}
+
+[node name="Main" type="Node3D" unique_id=37808934]
+
+[node name="Lighting" type="Node3D" parent="." unique_id=1730396645]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Lighting" unique_id=61798592]
+environment = SubResource("Environment_brvut")
+
+[node name="Environment" type="Node3D" parent="." unique_id=770083072]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Environment" unique_id=1019299735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 24)
+use_collision = true
+size = Vector3(33, 1.482544, 78)
+material = SubResource("StandardMaterial3D_0ha60")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Environment" unique_id=1825943651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9739392, 24)
+use_collision = true
+size = Vector3(3, 1.482544, 78)
+material = SubResource("StandardMaterial3D_tqoya")
+
+[node name="CommonTree_22" parent="Environment" unique_id=2122053787 instance=ExtResource("5_b5f6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8891678, -0.015956014, 3.2932398)
+
+[node name="CommonTree_32" parent="Environment" unique_id=1385094769 instance=ExtResource("6_tqoya")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1403522, -0.015956014, 6.911212)
+
+[node name="CommonTree_23" parent="Environment" unique_id=1189099834 instance=ExtResource("5_b5f6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0065193, -0.015956014, 10.145801)
+
+[node name="CommonTree_33" parent="Environment" unique_id=705524408 instance=ExtResource("6_tqoya")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6843624, -0.015956014, 15.800362)
+
+[node name="CommonTree_12" parent="Environment" unique_id=403863646 instance=ExtResource("7_k65ib")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2436676, -0.015956014, 19.808186)
+
+[node name="CommonTree_24" parent="Environment" unique_id=954866099 instance=ExtResource("5_b5f6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.326339, -0.015956014, 14.136606)
+
+[node name="CommonTree_34" parent="Environment" unique_id=1018164403 instance=ExtResource("6_tqoya")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.026752, -0.015954107, 30.374832)
+
+[node name="CommonTree_35" parent="Environment" unique_id=983918810 instance=ExtResource("6_tqoya")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.273262, -0.015956014, 23.66055)
+
+[node name="CommonTree_42" parent="Environment" unique_id=923859228 instance=ExtResource("8_wscrc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.258942, -0.43347654, 26.54457)
+
+[node name="CommonTree_25" parent="Environment" unique_id=2053249623 instance=ExtResource("5_b5f6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.198241, -0.015956014, 34.14249)
+
+[node name="CommonTree_13" parent="Environment" unique_id=1766211154 instance=ExtResource("7_k65ib")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.895061, -0.015956014, 44.030422)
+
+[node name="CommonTree_43" parent="Environment" unique_id=92669966 instance=ExtResource("8_wscrc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.517481, -0.015954107, 38.614468)
+
+[node name="CommonTree_52" parent="Environment" unique_id=1345532020 instance=ExtResource("9_mswub")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3385515, -0.015956014, 31.295437)
+
+[node name="Player" parent="." unique_id=1654998736 instance=ExtResource("1_itxqv")]
+
+[node name="Audio" type="AudioStreamPlayer" parent="." unique_id=1121380514]
+
+[node name="AudioPlayerGenerator" type="AudioStreamPlayer" parent="Audio" unique_id=973369040]
+stream = ExtResource("3_wp4xf")
+volume_db = -18.498
+autoplay = true
+bus = &"Ambience"
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1155328128]
+
+[node name="JPEGRect" type="ColorRect" parent="HUD" unique_id=1295920778]
+material = SubResource("ShaderMaterial_k65ib")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="FadeRect" type="ColorRect" parent="HUD" unique_id=1124127825]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayerFade" type="AnimationPlayer" parent="HUD" unique_id=445477484]
+libraries/ = SubResource("AnimationLibrary_4j5ol")

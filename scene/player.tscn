@@ -1,0 +1,203 @@
+[gd_scene format=3 uid="uid://bu3jnufk2cqqg"]
+
+[ext_resource type="Script" uid="uid://bih78hqt2hru1" path="res://script/player.gd" id="1_xo3ru"]
+[ext_resource type="AudioStream" uid="uid://b3mbbg8ln1vh5" path="res://import/audio/step/dirt/stepdirt_1.wav" id="2_g2vtq"]
+[ext_resource type="AudioStream" uid="uid://b6cqg1yc6ijr8" path="res://import/audio/step/dirt/stepdirt_2.wav" id="3_2fvbb"]
+[ext_resource type="AudioStream" uid="uid://5lqmpgs7rdo8" path="res://import/audio/phone/MENU_Pick.wav" id="3_ihjo1"]
+[ext_resource type="AudioStream" uid="uid://rao7uphohkxg" path="res://import/audio/music/music_01.wav" id="3_ml7e8"]
+[ext_resource type="AudioStream" uid="uid://cr55dhuw5u4nm" path="res://import/audio/step/dirt/stepdirt_3.wav" id="4_ml7e8"]
+[ext_resource type="AudioStream" uid="uid://ch04ctfmfplx2" path="res://import/audio/step/dirt/stepdirt_4.wav" id="5_ihjo1"]
+[ext_resource type="AudioStream" uid="uid://w84tfcdfgtmh" path="res://import/audio/step/dirt/stepdirt_6.wav" id="6_dk1vr"]
+[ext_resource type="AudioStream" uid="uid://civ2yfnf7s23p" path="res://import/audio/step/dirt/stepdirt_7.wav" id="7_34jf3"]
+[ext_resource type="AudioStream" uid="uid://sl1v4c4rloi2" path="res://import/audio/step/dirt/stepdirt_8.wav" id="8_u7b46"]
+[ext_resource type="Texture2D" uid="uid://c6cffybv8fno6" path="res://import/2d/phone/smartphone.png" id="9_2fvbb"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xo3ru"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_4qnqm"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_j4wxg"]
+random_pitch = 1.0031819
+streams_count = 7
+stream_0/stream = ExtResource("2_g2vtq")
+stream_1/stream = ExtResource("3_2fvbb")
+stream_2/stream = ExtResource("4_ml7e8")
+stream_3/stream = ExtResource("5_ihjo1")
+stream_4/stream = ExtResource("6_dk1vr")
+stream_5/stream = ExtResource("7_34jf3")
+stream_6/stream = ExtResource("8_u7b46")
+
+[sub_resource type="Animation" id="Animation_gh776"]
+resource_name = "RESET"
+length = 0.001
+loop_mode = 1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_8ku67"]
+resource_name = "sprint"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 1, 0, 1, 0),
+"points": PackedFloat32Array(0.06, -0.25, 0, 0.25, -0.01, 0, 0, 0, 0, 0, -0.06, -0.25, 0.01, 0.25, 0.01, 0, 0, 0, 0, 0, 0.06, -0.25, -0.01, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0),
+"points": PackedFloat32Array(0.05, -0.25, 0, 0.2, -0.01, 0, -0.2, 0.000186046, 0.2, 0.000186046, 0.05, -0.2, -0.01, 0.2, -0.01, 0, -0.2, 0, 0.2, 0, 0.05, -0.2, -0.01, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2)
+}
+
+[sub_resource type="Animation" id="Animation_lrqmv"]
+resource_name = "walk"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 1, 0, 1, 0),
+"points": PackedFloat32Array(0.04, -0.25, 0, 0.25, 0, 0, 0, 0, 0, 0, -0.04, -0.25, 0, 0.25, 0, 0, 0, 0, 0, 0, 0.04, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0),
+"points": PackedFloat32Array(-0.05, -0.25, 0, 0.2, 0.005, 0, -0.2, 0.000186046, 0.2, 0.000186046, -0.05, -0.2, 0.005, 0.2, 0.005, 0, -0.2, 0, 0.2, 0, -0.05, -0.2, 0.005, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2)
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Body/Mesh/AudioPlayerSteps")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1, 2),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_o0unb"]
+_data = {
+&"RESET": SubResource("Animation_gh776"),
+&"sprint": SubResource("Animation_8ku67"),
+&"walk": SubResource("Animation_lrqmv")
+}
+
+[node name="Player" type="CharacterBody3D" unique_id=1952168849]
+collision_layer = 3
+script = ExtResource("1_xo3ru")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1204356002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_xo3ru")
+
+[node name="Head" type="Node3D" parent="." unique_id=1899318337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3922114, 0)
+
+[node name="Camera" type="Camera3D" parent="Head" unique_id=1289013300]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+current = true
+near = 0.01
+
+[node name="AudioListener3D" type="AudioListener3D" parent="Head" unique_id=1360658376]
+current = true
+
+[node name="Body" type="Node3D" parent="." unique_id=770435270]
+
+[node name="Phone" type="Sprite3D" parent="Body" unique_id=2130227512]
+transform = Transform3D(-0.201, -3.6534196e-09, -1.7187988e-08, 0, 0.19660766, -0.04179025, 1.7571978e-08, -0.04179025, -0.19660766, 2.050379e-08, 0.42939842, 0.93353605)
+shaded = true
+double_sided = false
+texture = ExtResource("9_2fvbb")
+
+[node name="AudioPlayerUI" type="AudioStreamPlayer3D" parent="Body/Phone" unique_id=2110818235]
+transform = Transform3D(4.9751244, 0, 0, 0, 4.9751253, 0, 0, 0, 4.9751253, 0, 0, 0)
+stream = ExtResource("3_ihjo1")
+volume_db = -28.915
+max_polyphony = 4
+bus = &"SFX"
+
+[node name="AudioPlayerMusic" type="AudioStreamPlayer3D" parent="Body/Phone" unique_id=2067119335]
+transform = Transform3D(4.9751244, 0, 0, 0, 4.975125, 0, 0, 0, 4.975125, 0, 0, 0)
+stream = ExtResource("3_ml7e8")
+bus = &"Music"
+
+[node name="Flashlight" type="SpotLight3D" parent="Body/Phone" unique_id=1392154532]
+transform = Transform3D(1, 3.3734153e-08, -1.6807482e-07, 6.794171e-08, 0.82216394, 0.56925076, 1.5738826e-07, -0.56925076, 0.82216394, -5.7286126e-08, 1.3271549, -0.30920878)
+light_energy = 110.1
+spot_range = 9.515044
+spot_angle = 45.26161
+
+[node name="Mesh" type="MeshInstance3D" parent="Body" unique_id=143603375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_4qnqm")
+
+[node name="AudioPlayerSteps" type="AudioStreamPlayer3D" parent="Body/Mesh" unique_id=1876799879]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+stream = SubResource("AudioStreamRandomizer_j4wxg")
+volume_db = -22.75
+max_polyphony = 2
+bus = &"SFX"
+
+[node name="AnimationPlayerWalk" type="AnimationPlayer" parent="." unique_id=966870419]
+root_node = NodePath("../Head")
+libraries/ = SubResource("AnimationLibrary_o0unb")
+blend_times = [&"RESET", &"RESET", 0.5, &"RESET", &"walk", 0.5, &"walk", &"RESET", 0.5]
+
+[node name="MarkerPhoneUse" type="Marker3D" parent="." unique_id=331601393]
+transform = Transform3D(-1, -1.8176218e-08, -8.551238e-08, 0, 0.9781477, -0.20791171, 8.742278e-08, -0.20791171, -0.9781477, 0, 0.746, 0.885)
+
+[node name="MarkerPhoneOpen" type="Marker3D" parent="." unique_id=1306603905]
+transform = Transform3D(-1, -1.8176218e-08, -8.551238e-08, 0, 0.9781477, -0.20791171, 8.742278e-08, -0.20791171, -0.9781477, 0, 1.182, 0.699)
+
+[node name="MarkerPhoneClose" type="Marker3D" parent="." unique_id=367464103]
+transform = Transform3D(-1, -1.8176218e-08, -8.551238e-08, 0, 0.9781477, -0.20791171, 8.742278e-08, -0.20791171, -0.9781477, 2.050379e-08, 0.42939842, 0.93353605)

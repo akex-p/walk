@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dwvq7h1r82pdm"
+path="res://.godot/imported/MENU A_Select.wav-61b04458299f554a445e7f7ae38eb271.sample"
+
+[deps]
+
+source_file="res://import/audio/phone/MENU A_Select.wav"
+dest_files=["res://.godot/imported/MENU A_Select.wav-61b04458299f554a445e7f7ae38eb271.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
